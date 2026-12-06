@@ -123,6 +123,13 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
 .program b{color:#b9a3d9}
 .program a{color:#ffffff}
 .next .more{color:#7e5f89;font-size:15px;margin:18px 0 6px}
+.big3{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.big{display:flex;align-items:center;gap:16px;min-height:60px;padding:6px 10px;border-radius:10px;cursor:pointer}
+.big:hover{background:#f3eff8}
+.big input{-webkit-appearance:none;appearance:none;width:36px;height:36px;margin:0;flex:0 0 auto;border:2px solid #5b3a8c;border-radius:7px;background:#fcfafe;cursor:pointer}
+.big input:checked{background:#5b3a8c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat}
+.big input:focus-visible{outline:2px solid #5b3a8c;outline-offset:2px}
+.big span{font-family:Spectral,Georgia,serif;font-weight:600;font-size:34px;line-height:1.1;letter-spacing:-0.02em;color:#2a2133}
 </style>
 </head>
 <body>
@@ -141,7 +148,20 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     <form id="f" class="steps" novalidate>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">1</span><h2>What I want to see exist</h2><span class="mins">Start here</span></div>
+        <div class="step-head"><h2>Where I’m starting</h2><span class="mins">Start here</span></div>
+        <p class="hint">A gut answer, before the session begins. You’ll answer again at the end.</p>
+        <fieldset>
+          <legend>Right now, is investing in a venture fund right for me?</legend>
+          <div class="big3">
+            <label class="big"><input type="radio" name="start" value="Yes"><span>Yes</span></label>
+            <label class="big"><input type="radio" name="start" value="Maybe"><span>Maybe</span></label>
+            <label class="big"><input type="radio" name="start" value="Not right now"><span>Not right now</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">1</span><h2>What I want to see exist</h2><span class="mins">Before question 1</span></div>
         <p class="hint">What companies do you want to see exist? Your money can help start them.</p>
         <fieldset>
           <legend>Pick up to three</legend>
@@ -170,7 +190,30 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">3</span><h2>How long this money can be away</h2><span class="mins">Question 2</span></div>
+        <div class="step-head"><span class="step-num">3</span><h2>Pick the companies, or the person who does</h2><span class="mins">Question 1</span></div>
+        <p class="hint">Private markets run on four things. Tick the ones you have today. Ticking none is a real answer.</p>
+        <fieldset>
+          <legend>What I have today (pick any)</legend>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="have" value="Access"><span>Access<small>I get to see companies before most people do</small></span></label>
+            <label class="opt"><input type="checkbox" name="have" value="Expertise"><span>Expertise<small>I could judge a company and its founders in a field I know</small></span></label>
+            <label class="opt"><input type="checkbox" name="have" value="Time"><span>Time<small>I have hours each month to find and vet companies</small></span></label>
+            <label class="opt"><input type="checkbox" name="have" value="Network"><span>Network<small>I know other investors I can learn from and invest beside</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>So I’d rather</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="seat" value="Pick the companies myself, as an angel investor"><span>Pick the companies myself, as an angel investor</span></label>
+            <label class="opt"><input type="radio" name="seat" value="Pick the person who does, through a venture fund"><span>Pick the person who does, through a venture fund</span></label>
+            <label class="opt"><input type="radio" name="seat" value="Some of both"><span>Some of both</span></label>
+            <label class="opt"><input type="radio" name="seat" value="I’m not sure yet"><span>I’m not sure yet</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">4</span><h2>How long this money can be away</h2><span class="mins">Question 2</span></div>
         <fieldset>
           <legend>I could leave this money alone for</legend>
           <div class="opts">
@@ -193,7 +236,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">4</span><h2>What would give me pause</h2><span class="mins">Question 3</span></div>
+        <div class="step-head"><span class="step-num">5</span><h2>What would give me pause</h2><span class="mins">Question 3</span></div>
         <p class="hint">Signals worth slowing down for, from my free guide. Pick any that apply.</p>
         <fieldset>
           <legend>I’d slow down if</legend>
@@ -213,7 +256,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">5</span><h2>My first question for a fund</h2><span class="mins">Question 3</span></div>
+        <div class="step-head"><span class="step-num">6</span><h2>My first question for a fund</h2><span class="mins">Question 3</span></div>
         <p class="hint">Pick one, or write your own.</p>
         <fieldset>
           <legend>My first question</legend>
@@ -233,7 +276,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">6</span><h2>Is investing in a venture fund right for me?</h2><span class="mins">At the end</span></div>
+        <div class="step-head"><span class="step-num">7</span><h2>Is investing in a venture fund right for me?</h2><span class="mins">At the end</span></div>
         <p class="cheer">You know more than you did an hour ago. Only you can answer this one, and every answer here is a good one.</p>
         <fieldset>
           <legend>What feels clearer after tonight (pick any)</legend>
@@ -245,12 +288,13 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
             <label class="opt"><input type="checkbox" name="clearer" value="What I’d want my money to back"><span>What I’d want my money to back</span></label>
           </div>
         </fieldset>
+        <p class="note" id="start-echo" hidden></p>
         <fieldset>
-          <legend>Where I’ve landed tonight</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="answer" value="Not right now"><span>Not right now</span></label>
-            <label class="opt"><input type="radio" name="answer" value="Maybe. I want to learn more first"><span>Maybe. I want to learn more first</span></label>
-            <label class="opt"><input type="radio" name="answer" value="Yes. I want to take the next step"><span>Yes. I want to take the next step</span></label>
+          <legend>Where I’ve landed</legend>
+          <div class="big3">
+            <label class="big"><input type="radio" name="answer" value="Yes"><span>Yes</span></label>
+            <label class="big"><input type="radio" name="answer" value="Maybe"><span>Maybe</span></label>
+            <label class="big"><input type="radio" name="answer" value="Not right now"><span>Not right now</span></label>
           </div>
         </fieldset>
         <fieldset>
@@ -306,7 +350,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     <p class="note framed-note" id="framed-note" hidden>You’re seeing a preview inside another app, where downloading, printing and sending are switched off. Copy as text works here. On a normal web address all of it works.</p>
 
     <form class="last" id="send-form" novalidate>
-      <div class="step-head"><span class="step-num">7</span><h2>One last step, <em>if you’d like</em></h2></div>
+      <div class="step-head"><span class="step-num">8</span><h2>One last step, <em>if you’d like</em></h2></div>
       <p class="hint">Optional. This is the only part that carries your email.</p>
       <div class="program" id="program" hidden>
         <p style="margin:0"><b>A maybe or a yes?</b> The Aligned Capital Program is where you work it through with a group: four weeks, January 11 to February 5, 2027, with a live session each Friday. Enrollment closes Sunday, January 10. <a href="https://shehasleverage.com/program" target="_blank" rel="noopener">See the program</a> or <a href="https://shehasleverage.com/book-a-call?from=workshop-page" target="_blank" rel="noopener">book 20 minutes with me</a>.</p>
@@ -357,7 +401,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
   var WEB3FORMS_ACCESS_KEY = "88501d09-985c-4b5f-95ea-a913bbbaf40a";
   var SOURCE = "workshop-2026-12-09";
 
-  var KEY = "shl-first-page-v3";
+  var KEY = "shl-first-page-v4";
   var LINKS = { "Look at the January cohort of the Aligned Capital Program": "https://shehasleverage.com/program", "Book 20 minutes with Christine to get the rest of your questions answered": "https://shehasleverage.com/book-a-call?from=workshop-page" };
   var DISCLAIMER = "For educational and informational purposes only. She Has Leverage does not provide investment advice or recommend securities or investment strategies.";
   var f = document.getElementById("f");
@@ -380,7 +424,9 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
 
   function read(){
     return {
+      start: one(f, "start"),
       exist: all(f, "exist"), existOwn: val("exist-own"),
+      have: all(f, "have"), seat: one(f, "seat"),
       horizon: one(f, "horizon"), peace: one(f, "peace"),
       pause: all(f, "pause"), pauseOwn: val("pause-own"),
       first: one(f, "first"), firstOwn: val("first-own"),
@@ -404,11 +450,11 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     if (!d) { return; }
     var text = { existOwn: "exist-own", pauseOwn: "pause-own", firstOwn: "first-own", learnOwn: "learn-own", name: "name", email: "email" };
     Object.keys(text).forEach(function(k){ if (typeof d[k] === "string") { document.getElementById(text[k]).value = d[k]; } });
-    [["exist", f], ["pause", f], ["clearer", f], ["steps", f], ["learn", f]].forEach(function(p){
+    [["exist", f], ["have", f], ["pause", f], ["clearer", f], ["steps", f], ["learn", f]].forEach(function(p){
       var want = Array.isArray(d[p[0]]) ? d[p[0]] : [];
       p[1].querySelectorAll('input[name="' + p[0] + '"]').forEach(function(i){ i.checked = want.indexOf(i.value) !== -1; });
     });
-    [["horizon", f], ["peace", f], ["first", f], ["answer", f]].forEach(function(p){
+    [["start", f], ["seat", f], ["horizon", f], ["peace", f], ["first", f], ["answer", f]].forEach(function(p){
       p[1].querySelectorAll('input[name="' + p[0] + '"]').forEach(function(i){ i.checked = d[p[0]] === i.value; });
     });
     document.getElementById("consent").checked = !!d.consent;
@@ -429,6 +475,8 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     document.getElementById("horizon-note").hidden = !(h === "Under 5 years" || h === "5 to 10 years");
     var a = one(f, "answer");
     document.getElementById("program").hidden = !(a && a !== "Not right now");
+    var st = one(f, "start"); var echo = document.getElementById("start-echo");
+    echo.hidden = !st; echo.textContent = st ? "At the start you said: " + st + "." : "";
   }
 
   function el(tag, cls, text){
@@ -452,13 +500,19 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     var time = [];
     if (d.horizon) { time.push("I could leave this money alone for " + lower(d.horizon) + "."); }
     if (d.peace) { time.push("If it went to zero, would my plans still hold? " + d.peace + "."); }
+    var mine = [];
+    if (d.start) { mine.push("Started at: " + d.start); }
+    if (d.answer) { mine.push("Landed on: " + d.answer); }
+    var have = d.have.slice(); if (!have.length && d.seat) { have.push("None of the four yet"); }
     return [
+      ["My answer", mine],
       ["What I want to see exist", exist],
+      ["What I have today", have],
+      ["I’d rather", d.seat],
       ["How long this money can be away", time],
       ["What would give me pause", pause],
       ["My first question for a fund", d.firstOwn || d.first],
       ["What feels clearer after tonight", d.clearer],
-      ["Where I’ve landed tonight", d.answer],
       ["My next small step", d.steps],
       ["What I want to learn next", learn]
     ];
@@ -542,7 +596,10 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       subject: "Workshop page: " + (d.answer || "no answer chosen") + (d.contact ? " (asked for a reply)" : ""),
       from_name: "She Has Leverage workshop page",
       source: SOURCE,
+      started_at: d.start,
       answer: d.answer,
+      have_today: d.have.join(" | "),
+      would_rather: d.seat,
       feels_clearer: d.clearer.join(" | "),
       next_small_step: d.steps.join(" | "),
       wants_reply: d.contact ? "Yes" : "No",
@@ -551,7 +608,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       learn_next_count: String(learn.length),
       first_name: d.name,
       newsletter_opt_in: d.consent ? "Yes" : "No",
-      finished_steps: String(sections(d).filter(function(s){ return Array.isArray(s[1]) ? s[1].length : !!s[1]; }).length) + " of 8 sections",
+      finished_steps: String(sections(d).filter(function(s){ return Array.isArray(s[1]) ? s[1].length : !!s[1]; }).length) + " of " + sections(d).length + " sections",
       botcheck: document.getElementById("botcheck").checked
     };
     if (d.email) { data.email = d.email; }
@@ -572,10 +629,11 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     var learn = d.learn.slice(); if (d.learnOwn) { learn.push("Other: " + d.learnOwn); }
     var data = {
       access_key: WEB3FORMS_ACCESS_KEY,
-      subject: "Workshop page finished: " + (d.answer || "no answer chosen") + (d.name ? " (" + d.name + ")" : " (no name)"),
+      subject: "Workshop page finished: " + (d.answer || "no answer chosen") + (d.start ? ", started at " + d.start : "") + (d.name ? " (" + d.name + ")" : " (no name)"),
       from_name: "She Has Leverage workshop page",
       source: SOURCE, first_name: d.name, has_name: d.name ? "Yes" : "No",
-      answer: d.answer, feels_clearer: d.clearer.join(" | "), next_small_step: d.steps.join(" | "),
+      started_at: d.start, answer: d.answer, have_today: d.have.join(" | "), would_rather: d.seat,
+      feels_clearer: d.clearer.join(" | "), next_small_step: d.steps.join(" | "),
       want_to_see_exist: exist.join(" | "), would_give_pause: pause.join(" | "),
       first_question: d.firstOwn || d.first, learn_next: learn.join(" | "), botcheck: false
     };
