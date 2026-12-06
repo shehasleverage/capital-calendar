@@ -134,7 +134,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     <h1>Is investing in a venture fund <em>right for me?</em></h1>
     <p class="lede">Your page for tonight. Fill it in as the session goes: a few taps in each part, very little writing. At the end you have one page to keep, with every free resource in one place.</p>
     <p class="disclaim"><b>Education, not investment advice.</b> This page helps you think. It doesn’t tell you what to do with your money, and no fund is recommended. Only you can answer the question at the top.</p>
-    <p class="privacy">Your answers save in this browser. When you press “See my page,” your picks are shared with Christine <b>without your name</b>, so she can see what the room cares about. Your answers about how long your money can be away are never shared. Your name and email are shared only if you add them in the last step.</p>
+    <p class="privacy">Your answers save in this browser. When you press “See my page,” your picks are shared with Christine, <b>with your first name if you add one</b>, so she can see what the room cares about. Your answers about how long your money can be away are never shared. Your email is shared only if you add it in the last step.</p>
   </section>
 
   <section id="form-view" aria-label="Your page, part by part">
@@ -283,8 +283,8 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
 
       <div class="step">
         <div class="field" style="margin-top:0">
-          <label class="lab" for="name">First name, for the top of your page (optional)</label>
-          <input type="text" id="name" name="name" autocomplete="given-name" placeholder="Leave blank if you’d prefer">
+          <label class="lab" for="name">First name (optional). It goes on your page and is shared with Christine along with your picks.</label>
+          <input type="text" id="name" name="name" autocomplete="given-name" placeholder="Leave blank to stay anonymous">
         </div>
         <div class="actions">
           <button type="button" class="btn" id="see">See my page</button>
@@ -307,7 +307,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
 
     <form class="last" id="send-form" novalidate>
       <div class="step-head"><span class="step-num">7</span><h2>One last step, <em>if you’d like</em></h2></div>
-      <p class="hint">Optional. This is the only part that carries your name or email.</p>
+      <p class="hint">Optional. This is the only part that carries your email.</p>
       <div class="program" id="program" hidden>
         <p style="margin:0"><b>A maybe or a yes?</b> The Aligned Capital Program is where you work it through with a group: four weeks, January 11 to February 5, 2027, with a live session each Friday. Enrollment closes Sunday, January 10. <a href="https://shehasleverage.com/program" target="_blank" rel="noopener">See the program</a> or <a href="https://shehasleverage.com/book-a-call?from=workshop-page" target="_blank" rel="noopener">book 20 minutes with me</a>.</p>
       </div>
@@ -319,7 +319,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       <label class="consent"><input type="checkbox" id="consent" name="consent"><span>Yes, you can also add me to the She Has Leverage newsletter. Unsubscribe anytime.</span></label>
       <div class="hp" aria-hidden="true"><label for="botcheck">Leave this empty</label><input type="checkbox" id="botcheck" name="botcheck" tabindex="-1"></div>
       <div class="sentbox">
-        <p><b>What this step adds:</b> your first name and email if you give them, whether you asked me to write, and whether you ticked the newsletter box, alongside the same picks as before. Your answers about how long your money can be away are never sent.</p>
+        <p><b>What this step adds:</b> your email if you give it, whether you asked me to write, and whether you ticked the newsletter box, alongside the same picks as before. Your answers about how long your money can be away are never sent.</p>
       </div>
       <div class="actions">
         <button type="button" class="btn" id="send">Send to Christine</button>
@@ -563,7 +563,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
   sendForm.addEventListener("input", save);
   sendForm.addEventListener("change", save);
 
-  /* One send, with no name or email, the first time someone opens their finished page. The page says so at the top. */
+  /* One send, with the first name if given and never the email, the first time someone opens their finished page. The page says so at the top. */
   function autoSend(){
     if (state.autoSent || state.sent || !WEB3FORMS_ACCESS_KEY || framed) { return; }
     var d = read();
@@ -572,9 +572,9 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     var learn = d.learn.slice(); if (d.learnOwn) { learn.push("Other: " + d.learnOwn); }
     var data = {
       access_key: WEB3FORMS_ACCESS_KEY,
-      subject: "Workshop page finished, no name: " + (d.answer || "no answer chosen"),
+      subject: "Workshop page finished: " + (d.answer || "no answer chosen") + (d.name ? " (" + d.name + ")" : " (no name)"),
       from_name: "She Has Leverage workshop page",
-      source: SOURCE, has_name: "No",
+      source: SOURCE, first_name: d.name, has_name: d.name ? "Yes" : "No",
       answer: d.answer, feels_clearer: d.clearer.join(" | "), next_small_step: d.steps.join(" | "),
       want_to_see_exist: exist.join(" | "), would_give_pause: pause.join(" | "),
       first_question: d.firstOwn || d.first, learn_next: learn.join(" | "), botcheck: false
