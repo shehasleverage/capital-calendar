@@ -129,7 +129,9 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
 .big input{-webkit-appearance:none;appearance:none;width:36px;height:36px;margin:0;flex:0 0 auto;border:2px solid #5b3a8c;border-radius:7px;background:#fcfafe;cursor:pointer}
 .big input:checked{background:#5b3a8c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat}
 .big input:focus-visible{outline:2px solid #5b3a8c;outline-offset:2px}
-.big span{font-family:Spectral,Georgia,serif;font-weight:600;font-size:34px;line-height:1.1;letter-spacing:-0.02em;color:#2a2133}
+.big span{display:flex;flex-direction:column;gap:2px}
+.big b{font-family:Spectral,Georgia,serif;font-weight:600;font-size:34px;line-height:1.1;letter-spacing:-0.02em;color:#2a2133}
+.big small{font-size:16px;line-height:1.4;color:#7e5f89}
 </style>
 </head>
 <body>
@@ -151,17 +153,17 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
         <div class="step-head"><h2>Where I’m starting</h2><span class="mins">Start here</span></div>
         <p class="hint">A gut answer, before the session begins. You’ll answer again at the end.</p>
         <fieldset>
-          <legend>Right now, is investing in a venture fund right for me?</legend>
+          <legend>Where do I stand on venture investing right now?</legend>
           <div class="big3">
-            <label class="big"><input type="radio" name="start" value="Yes"><span>Yes</span></label>
-            <label class="big"><input type="radio" name="start" value="Maybe"><span>Maybe</span></label>
-            <label class="big"><input type="radio" name="start" value="Not right now"><span>Not right now</span></label>
+            <label class="big"><input type="radio" name="start" value="Yes"><span><b>Yes</b><small>I’m ready to go deeper: whether venture fits my financial future, and how to evaluate a fund</small></span></label>
+            <label class="big"><input type="radio" name="start" value="Maybe"><span><b>Maybe</b><small>I’m curious and want to learn more first</small></span></label>
+            <label class="big"><input type="radio" name="start" value="Not right now"><span><b>Not right now</b><small>I’m setting this aside for now</small></span></label>
           </div>
         </fieldset>
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">1</span><h2>What I want to see exist</h2><span class="mins">Before question 1</span></div>
+        <div class="step-head"><span class="step-num">1</span><h2>What I want to see exist</h2><span class="mins">At the start</span></div>
         <p class="hint">What companies do you want to see exist? Your money can help start them.</p>
         <fieldset>
           <legend>Pick up to three</legend>
@@ -186,13 +188,13 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">2</span><h2>Where I stand</h2><span class="mins">Question 1</span></div>
+        <div class="step-head"><span class="step-num">2</span><h2>Where I stand</h2><span class="mins">How a fund works</span></div>
         <p class="hint">Nothing to answer here. Most venture funds can only take accredited investors, and you can check privately.</p>
         <div class="res"><b>Accreditation Tracker</b><small>Free, private, about four minutes. Fine to do after the session.</small><a class="go" href="https://shehasleverage.com/free-tools/accreditation-tracker" target="_blank" rel="noopener">Open the Accreditation Tracker</a><span class="tab">Opens in a new tab. Your page stays here.</span></div>
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">3</span><h2>What I have available to me today</h2><span class="mins">Question 1</span></div>
+        <div class="step-head"><span class="step-num">3</span><h2>What I have available to me today</h2><span class="mins">How a fund works</span></div>
         <p class="hint">Private markets run on four things. Tick the ones you have today. Ticking none is a real answer.</p>
         <fieldset>
           <legend>Pick any that apply</legend>
@@ -203,6 +205,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
             <label class="opt"><input type="checkbox" name="have" value="Network"><span>Network<small>I know other investors I can learn from and invest beside</small></span></label>
           </div>
         </fieldset>
+        <div class="note" style="margin:22px 0 4px"><p style="margin:0 0 6px;font-weight:600;color:#5b3a8c">A note from Christine</p><p style="margin:0">I had limited Access, Expertise, Time and Network, which is why investing in a venture fund over angel investing was the right choice for me. Selecting fund managers who had the access, expertise and network I wanted to learn from made more sense. I plan to do angel investing in the future, as I keep learning how funds evaluate companies and have more spare time.</p></div>
         <fieldset>
           <legend>So I’d rather</legend>
           <div class="opts">
@@ -215,7 +218,8 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">4</span><h2>How long this money can be away</h2><span class="mins">Question 2</span></div>
+        <div class="step-head"><span class="step-num">4</span><h2>How long this money can be away</h2><span class="mins">What I’d be committing to</span></div>
+        <div class="res"><b>Venture Commitment Explorer</b><small>Free. See what a commitment could look like over time, about five minutes. Fine to do after the session.</small><a class="go" href="https://shehasleverage.com/free-tools/venture-commitment-explorer" target="_blank" rel="noopener">Open the Commitment Explorer</a><span class="tab">Opens in a new tab. Your page stays here.</span></div>
         <fieldset>
           <legend>I could leave this money invested for</legend>
           <div class="opts">
@@ -225,7 +229,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
             <label class="opt"><input type="radio" name="horizon" value="I’m not sure yet"><span>I’m not sure yet</span></label>
           </div>
         </fieldset>
-        <p class="note" id="horizon-note" hidden>Most venture funds run ten years or more, and you can’t ask for the money back early. Good to know now.</p>
+        <p class="note" id="horizon-note" hidden>Most venture funds run ten years or more, and angel investments that pay off often take that long too. In both, you can’t ask for the money back early. Good to know now.</p>
         <fieldset>
           <legend>If this money went to zero, would my plans and lifestyle still hold?</legend>
           <div class="opts">
@@ -234,52 +238,33 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
             <label class="opt"><input type="radio" name="peace" value="I’m not sure"><span>I’m not sure</span></label>
           </div>
         </fieldset>
-        <div class="res"><b>Venture Commitment Explorer</b><small>Free. See what a commitment could look like over time, about five minutes. Fine to do after the session.</small><a class="go" href="https://shehasleverage.com/free-tools/venture-commitment-explorer" target="_blank" rel="noopener">Open the Commitment Explorer</a><span class="tab">Opens in a new tab. Your page stays here.</span></div>
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">5</span><h2>What would give me pause</h2><span class="mins">Question 3</span></div>
-        <p class="hint">Signals worth slowing down for, from my free guide. Pick any that apply.</p>
+        <div class="step-head"><span class="step-num">5</span><h2>What I’d want to ask a fund manager</h2><span class="mins">How I’d evaluate a fund</span></div>
+        <p class="hint">Pick any you’d want answered, or write your own.</p>
         <fieldset>
-          <legend>I’d slow down if</legend>
+          <legend>Questions I’d ask</legend>
           <div class="opts">
-            <label class="opt"><input type="checkbox" name="pause" value="The manager can’t explain the strategy simply"><span>The manager can’t explain the strategy simply</span></label>
-            <label class="opt"><input type="checkbox" name="pause" value="Answers are general, with no names, deals or decisions"><span>Answers are general, with no names, deals or decisions</span></label>
-            <label class="opt"><input type="checkbox" name="pause" value="Returns are made to sound predictable"><span>Returns are made to sound predictable</span></label>
-            <label class="opt"><input type="checkbox" name="pause" value="I can’t tell what the fund invests in, or why"><span>I can’t tell what the fund invests in, or why</span></label>
-            <label class="opt"><input type="checkbox" name="pause" value="I don’t understand the fees"><span>I don’t understand the fees</span></label>
-            <label class="opt"><input type="checkbox" name="pause" value="Their values don’t match mine"><span>Their values don’t match mine</span></label>
+            <label class="opt"><input type="checkbox" name="asks" value="How do founders find you?"><span>How do founders find you?</span></label>
+            <label class="opt"><input type="checkbox" name="asks" value="What won’t you back, and why?"><span>What won’t you back, and why?</span></label>
+            <label class="opt"><input type="checkbox" name="asks" value="Who decides where the money goes, and what have they done before?"><span>Who decides where the money goes, and what have they done before?</span></label>
+            <label class="opt"><input type="checkbox" name="asks" value="What are all the fees?"><span>What are all the fees?</span></label>
+            <label class="opt"><input type="checkbox" name="asks" value="Who are your limited partners, and how can they be involved with the fund?"><span>Who are your limited partners, and how can they be involved with the fund?</span></label>
+            <label class="opt"><input type="checkbox" name="asks" value="How do you support founders after you invest?"><span>How do you support founders after you invest?</span></label>
+            <label class="opt"><input type="checkbox" name="asks" value="What did you pass on last year that you still think about?"><span>What did you pass on last year that you still think about?</span></label>
           </div>
         </fieldset>
         <div class="field">
-          <label class="lab" for="pause-own">Something else (optional)</label>
-          <input type="text" id="pause-own" name="pauseOwn" placeholder="Anything that would make you walk away">
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-head"><span class="step-num">6</span><h2>My first question for a fund</h2><span class="mins">Question 3</span></div>
-        <p class="hint">Pick one, or write your own.</p>
-        <fieldset>
-          <legend>My first question</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="first" value="What won’t you back, and why?"><span>What won’t you back, and why?</span></label>
-            <label class="opt"><input type="radio" name="first" value="Who are your limited partners, and how can they be involved with the fund?"><span>Who are your limited partners, and how can they be involved with the fund?</span></label>
-            <label class="opt"><input type="radio" name="first" value="What did you pass on last year that you still think about?"><span>What did you pass on last year that you still think about?</span></label>
-            <label class="opt"><input type="radio" name="first" value="Who decides where the money goes, and what have they done before?"><span>Who decides where the money goes, and what have they done before?</span></label>
-            <label class="opt"><input type="radio" name="first" value="What are all the fees?"><span>What are all the fees?</span></label>
-          </div>
-        </fieldset>
-        <div class="field">
-          <label class="lab" for="first-own">Or my own question (optional)</label>
-          <input type="text" id="first-own" name="firstOwn" placeholder="The first thing I’d want to know">
+          <label class="lab" for="first-own">My own question (optional)</label>
+          <input type="text" id="first-own" name="firstOwn" placeholder="Something I’d want to know">
         </div>
         <div class="res"><b>How to Evaluate Your First Venture Fund</b><small>My free guide: 12 questions to ask, and what to listen for in the answers.</small><a class="go" href="https://shehasleverage.com/guide" target="_blank" rel="noopener">Get the free guide</a><span class="tab">Opens in a new tab. Your page stays here.</span></div>
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">7</span><h2>Is investing in a venture fund right for me?</h2><span class="mins">At the end</span></div>
-        <p class="cheer">You know more than you did an hour ago. Only you can answer this one, and every answer here is a good one.</p>
+        <div class="step-head"><span class="step-num">6</span><h2>Where I stand today</h2><span class="mins">At the end</span></div>
+        <p class="cheer">You know more than you did an hour ago. There’s no right answer here, only where you are today, and any of the three is a good one.</p>
         <fieldset>
           <legend>What feels clearer after tonight (pick any)</legend>
           <div class="opts">
@@ -292,11 +277,11 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
         </fieldset>
         <p class="note" id="start-echo" hidden></p>
         <fieldset>
-          <legend>Where I’ve landed</legend>
+          <legend>Where do I stand on venture investing right now?</legend>
           <div class="big3">
-            <label class="big"><input type="radio" name="answer" value="Yes"><span>Yes</span></label>
-            <label class="big"><input type="radio" name="answer" value="Maybe"><span>Maybe</span></label>
-            <label class="big"><input type="radio" name="answer" value="Not right now"><span>Not right now</span></label>
+            <label class="big"><input type="radio" name="answer" value="Yes"><span><b>Yes</b><small>I’m ready to go deeper: whether venture fits my financial future, and how to evaluate a fund</small></span></label>
+            <label class="big"><input type="radio" name="answer" value="Maybe"><span><b>Maybe</b><small>I’m curious and want to learn more first</small></span></label>
+            <label class="big"><input type="radio" name="answer" value="Not right now"><span><b>Not right now</b><small>I’m setting this aside for now</small></span></label>
           </div>
         </fieldset>
         <fieldset>
@@ -352,12 +337,12 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     <p class="note framed-note" id="framed-note" hidden>You’re seeing a preview inside another app, where downloading, printing and sending are switched off. Copy as text works here. On a normal web address all of it works.</p>
 
     <form class="last" id="send-form" novalidate>
-      <div class="step-head"><span class="step-num">8</span><h2>One last step, <em>if you’d like</em></h2></div>
+      <div class="step-head"><span class="step-num">7</span><h2>One last step, <em>if you’d like</em></h2></div>
       <p class="hint">Optional. This is the only part that carries your email.</p>
-      <div class="program" id="program" hidden>
-        <p style="margin:0"><b>A maybe or a yes?</b> The Aligned Capital Program is where you work it through with a group: four weeks, January 11 to February 5, 2027, with a live session each Friday. Enrollment closes Sunday, January 10. <a href="https://shehasleverage.com/program" target="_blank" rel="noopener">See the program</a> or <a href="https://shehasleverage.com/book-a-call?from=workshop-page" target="_blank" rel="noopener">book 20 minutes with me</a>.</p>
+      <div class="program" id="program">
+        <p style="margin:0"><b>Want to keep going?</b> The Aligned Capital Program is where you apply what you wrote tonight to a venture fund, with a group: four weeks, January 11 to February 5, 2027, with a live session each Friday. Enrollment closes Sunday, January 10. <a href="https://shehasleverage.com/program" target="_blank" rel="noopener">See the program</a> or <a href="https://shehasleverage.com/book-a-call?from=workshop-page" target="_blank" rel="noopener">book 20 minutes with me</a>.</p>
       </div>
-      <label class="consent"><input type="checkbox" id="contact" name="contact"><span>Yes, write to me about the January cohort and a time to talk. No commitment to enroll.</span></label>
+      <label class="consent"><input type="checkbox" id="contact" name="contact"><span>Send me the January cohort details. No commitment to enroll.</span></label>
       <div class="field">
         <label class="lab" for="email">Email (needed only if you’d like a reply)</label>
         <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
@@ -365,7 +350,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       <label class="consent"><input type="checkbox" id="consent" name="consent"><span>Yes, you can also add me to the She Has Leverage newsletter. Unsubscribe anytime.</span></label>
       <div class="hp" aria-hidden="true"><label for="botcheck">Leave this empty</label><input type="checkbox" id="botcheck" name="botcheck" tabindex="-1"></div>
       <div class="sentbox">
-        <p><b>What this step adds:</b> your email if you give it, whether you asked me to write, and whether you ticked the newsletter box, alongside the same picks as before. Your answers about how long your money can be away are never sent.</p>
+        <p><b>What this step adds:</b> your email if you give it, whether you asked for the cohort details, and whether you ticked the newsletter box, alongside the same picks as before. Your answers about how long your money can be away are never sent.</p>
       </div>
       <div class="actions">
         <button type="button" class="btn" id="send">Send to Christine</button>
@@ -430,8 +415,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       exist: all(f, "exist"), existOwn: val("exist-own"),
       have: all(f, "have"), seat: one(f, "seat"),
       horizon: one(f, "horizon"), peace: one(f, "peace"),
-      pause: all(f, "pause"), pauseOwn: val("pause-own"),
-      first: one(f, "first"), firstOwn: val("first-own"),
+      asks: all(f, "asks"), firstOwn: val("first-own"),
       clearer: all(f, "clearer"), answer: one(f, "answer"), steps: all(f, "steps"),
       learn: all(f, "learn"), learnOwn: val("learn-own"),
       name: val("name"),
@@ -450,13 +434,13 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     var d = null;
     try { d = JSON.parse(window.localStorage.getItem(KEY) || "null"); } catch (e) { d = null; }
     if (!d) { return; }
-    var text = { existOwn: "exist-own", pauseOwn: "pause-own", firstOwn: "first-own", learnOwn: "learn-own", name: "name", email: "email" };
+    var text = { existOwn: "exist-own", firstOwn: "first-own", learnOwn: "learn-own", name: "name", email: "email" };
     Object.keys(text).forEach(function(k){ if (typeof d[k] === "string") { document.getElementById(text[k]).value = d[k]; } });
-    [["exist", f], ["have", f], ["pause", f], ["clearer", f], ["steps", f], ["learn", f]].forEach(function(p){
+    [["exist", f], ["have", f], ["asks", f], ["clearer", f], ["steps", f], ["learn", f]].forEach(function(p){
       var want = Array.isArray(d[p[0]]) ? d[p[0]] : [];
       p[1].querySelectorAll('input[name="' + p[0] + '"]').forEach(function(i){ i.checked = want.indexOf(i.value) !== -1; });
     });
-    [["start", f], ["seat", f], ["horizon", f], ["peace", f], ["first", f], ["answer", f]].forEach(function(p){
+    [["start", f], ["seat", f], ["horizon", f], ["peace", f], ["answer", f]].forEach(function(p){
       p[1].querySelectorAll('input[name="' + p[0] + '"]').forEach(function(i){ i.checked = d[p[0]] === i.value; });
     });
     document.getElementById("consent").checked = !!d.consent;
@@ -475,8 +459,6 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     limit("exist", 3, "exist-msg");
     var h = one(f, "horizon");
     document.getElementById("horizon-note").hidden = !(h === "Under 5 years" || h === "5 to 10 years");
-    var a = one(f, "answer");
-    document.getElementById("program").hidden = !(a && a !== "Not right now");
     var st = one(f, "start"); var echo = document.getElementById("start-echo");
     echo.hidden = !st; echo.textContent = st ? "At the start you said: " + st + "." : "";
   }
@@ -497,14 +479,15 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
 
   function sections(d){
     var exist = d.exist.slice(); if (d.existOwn) { exist.push(d.existOwn); }
-    var pause = d.pause.slice(); if (d.pauseOwn) { pause.push(d.pauseOwn); }
+    var asks = d.asks.slice(); if (d.firstOwn) { asks.push(d.firstOwn); }
     var learn = d.learn.slice(); if (d.learnOwn) { learn.push(d.learnOwn); }
     var time = [];
     if (d.horizon) { time.push("I could leave this money invested for " + lower(d.horizon) + "."); }
     if (d.peace) { time.push("If it went to zero, would my plans and lifestyle still hold? " + d.peace + "."); }
     var mine = [];
-    if (d.start) { mine.push("Started at: " + d.start); }
-    if (d.answer) { mine.push("Landed on: " + d.answer); }
+    var said = {"Yes": "I’m ready to go deeper: whether venture fits my financial future, and how to evaluate a fund.", "Maybe": "I’m curious and want to learn more first.", "Not right now": "I’m setting this aside for now."};
+    if (d.start) { mine.push("Started at: " + d.start + ". " + said[d.start]); }
+    if (d.answer) { mine.push("Today: " + d.answer + ". " + said[d.answer]); }
     var have = d.have.slice(); if (!have.length && d.seat) { have.push("None of the four yet"); }
     return [
       ["My answer", mine],
@@ -512,8 +495,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       ["What I have today", have],
       ["I’d rather", d.seat],
       ["How long this money can be away", time],
-      ["What would give me pause", pause],
-      ["My first question for a fund", d.firstOwn || d.first],
+      ["What I’d want to ask a fund manager", asks],
       ["What feels clearer after tonight", d.clearer],
       ["My next small step", d.steps],
       ["What I want to learn next", learn]
@@ -595,7 +577,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     var exist = d.exist.slice(); if (d.existOwn) { exist.push("Other: " + d.existOwn); }
     var data = {
       access_key: WEB3FORMS_ACCESS_KEY,
-      subject: "Workshop page: " + (d.answer || "no answer chosen") + (d.contact ? " (asked for a reply)" : ""),
+      subject: "Workshop page: " + (d.answer || "no answer chosen") + (d.contact ? " (asked for cohort details)" : ""),
       from_name: "She Has Leverage workshop page",
       source: SOURCE,
       started_at: d.start,
@@ -604,7 +586,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       would_rather: d.seat,
       feels_clearer: d.clearer.join(" | "),
       next_small_step: d.steps.join(" | "),
-      wants_reply: d.contact ? "Yes" : "No",
+      wants_cohort_details: d.contact ? "Yes" : "No",
       want_to_see_exist: exist.join(" | "),
       learn_next: learn.join(" | "),
       learn_next_count: String(learn.length),
@@ -627,7 +609,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     if (state.autoSent || state.sent || !WEB3FORMS_ACCESS_KEY || framed) { return; }
     var d = read();
     var exist = d.exist.slice(); if (d.existOwn) { exist.push("Other: " + d.existOwn); }
-    var pause = d.pause.slice(); if (d.pauseOwn) { pause.push("Other: " + d.pauseOwn); }
+    var asks = d.asks.slice(); if (d.firstOwn) { asks.push("Own: " + d.firstOwn); }
     var learn = d.learn.slice(); if (d.learnOwn) { learn.push("Other: " + d.learnOwn); }
     var data = {
       access_key: WEB3FORMS_ACCESS_KEY,
@@ -636,8 +618,8 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       source: SOURCE, first_name: d.name, has_name: d.name ? "Yes" : "No",
       started_at: d.start, answer: d.answer, have_today: d.have.join(" | "), would_rather: d.seat,
       feels_clearer: d.clearer.join(" | "), next_small_step: d.steps.join(" | "),
-      want_to_see_exist: exist.join(" | "), would_give_pause: pause.join(" | "),
-      first_question: d.firstOwn || d.first, learn_next: learn.join(" | "), botcheck: false
+      want_to_see_exist: exist.join(" | "), would_ask: asks.join(" | "),
+      learn_next: learn.join(" | "), botcheck: false
     };
     state.autoSent = true; save();
     try {
@@ -653,7 +635,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
   function sendNow(ev){
     if (ev) { ev.preventDefault(); }
     var d = read();
-    if (d.contact && !d.email) { sendMsg.textContent = "Add your email so I can write to you."; document.getElementById("email").focus(); return; }
+    if (d.contact && !d.email) { sendMsg.textContent = "Add your email so I can send you the details."; document.getElementById("email").focus(); return; }
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { sendMsg.textContent = "That email doesn’t look complete. Check it and try again."; return; }
     if (d.consent && !d.email) { sendMsg.textContent = "Add your email to join the newsletter, or untick the box."; return; }
     if (!WEB3FORMS_ACCESS_KEY) { sendMsg.textContent = "Sending isn’t set up on this copy yet. Your page is still yours to download."; return; }
