@@ -74,16 +74,7 @@ button{font:inherit;cursor:pointer}
 a{color:var(--violet);text-underline-offset:3px}
 [hidden]{display:none !important}
 
-.page{border:1px solid var(--line);border-radius:16px;background:var(--white);padding:40px 32px}
-.page h1{font-size:clamp(32px,6vw,46px)}
-.byline{color:var(--mauve-ink);margin:14px 0 0}
-.block{padding:22px 0 0;margin-top:22px;border-top:1px solid var(--line)}
-.block h3{font-family:var(--body);font-size:16px;font-weight:600;color:var(--violet);margin:0 0 8px}
-.block p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.block ul{margin:0;padding-left:22px}
-.block li{margin:4px 0;overflow-wrap:anywhere}
-.empty{color:var(--mauve-ink);font-style:italic}
-.fine{font-size:14px;color:var(--mauve-ink);margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.page{border:1px solid var(--line);border-radius:16px;background:var(--white);overflow:hidden;box-shadow:0 24px 48px -36px rgba(42,33,51,0.45)}
 
 .last{margin-top:36px;border:2px solid var(--violet);border-radius:16px;padding:28px 24px;background:var(--white)}
 .sentbox{margin-top:16px;padding:18px 20px;background:var(--lilac);border-radius:12px}
@@ -100,13 +91,12 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
 
 @media (max-width:480px){
   .step,.last{padding:22px 18px}
-  .page{padding:28px 20px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important}}
 @media print{
-  header.top,.hero,#form-view,.actions,.last,.next,footer.site,.framed-note{display:none !important}
+  header.top,.hero,#form-view,.actions,.last,.next,footer.site,.framed-note,#cohort-jump{display:none !important}
   #page-view{display:block !important}
-  .page{border:0;padding:0}
+  .page{border:0;padding:0;box-shadow:none;border-radius:0}
   body{font-size:12pt}
 }
 
@@ -133,6 +123,72 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
 .big b{font-family:Spectral,Georgia,serif;font-weight:600;font-size:34px;line-height:1.1;letter-spacing:-0.02em;color:#2a2133}
 .big small{font-size:16px;line-height:1.4;color:#7e5f89}
 </style>
+<style id="page-css">
+.pg{font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;color:#2a2133;background:#ffffff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg h1,.pg h2,.pg .serif{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-0.025em}
+.pg-mast{background-color:#2a2133;background-image:radial-gradient(rgb(255 255 255 / 0.07) 1px,transparent 1px);background-size:4px 4px;color:#ffffff;padding:48px 44px 44px}
+.pg-mast .pg-rule{width:56px;height:2px;background:#b9a3d9;margin:0 0 22px}
+.pg-mast .pg-label{margin:0 0 16px;font-size:16px;font-weight:600;color:#b9a3d9}
+.pg-mast h1{margin:0;color:#ffffff;font-size:clamp(34px,6.4vw,54px);line-height:1.03;letter-spacing:-0.03em;text-wrap:balance}
+.pg-mast h1 em{font-style:italic;color:#b9a3d9}
+.pg-by{margin:20px 0 0;font-size:17px;line-height:1.5;color:#e8def5}
+.pg-by b{color:#ffffff;font-weight:600}
+.pg-band{padding:36px 44px;border-top:1px solid rgb(42 33 51 / 0.12)}
+.pg-band.lilac{background:#f3eff8;border-top:0}
+.pg-kick{margin:0 0 16px;font-size:16px;font-weight:600;color:#5b3a8c}
+.pg-sub{margin:-8px 0 16px;font-size:14px;color:#7e5f89}
+.pg-arc{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.pg-stop{display:flex;flex-direction:column;gap:6px}
+.pg-stop small{font-size:14px;font-weight:600;color:#7e5f89}
+.pg-stop b{font-family:Spectral,Georgia,serif;font-weight:600;font-size:36px;line-height:1;letter-spacing:-0.02em;color:#2a2133}
+.pg-stop.now b{font-style:italic;color:#5b3a8c}
+.pg-link{position:relative;flex:0 0 72px;height:2px;margin-bottom:16px;background:#b9a3d9}
+.pg-link::after{content:"";position:absolute;right:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:#5b3a8c}
+.pg-said{margin:18px 0 0;font-size:17px;line-height:1.6;color:#7e5f89;max-width:60ch}
+.pg-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.pg-chips li{font-family:Spectral,Georgia,serif;font-weight:600;font-size:21px;letter-spacing:-0.01em;line-height:1.2;padding:10px 18px;border-radius:999px;background:#fcfafe;border:1px solid rgb(42 33 51 / 0.12);overflow-wrap:anywhere}
+.pg-grid{display:grid;grid-template-columns:1fr 1fr}
+.pg-grid > .pg-band + .pg-band{border-left:1px solid rgb(42 33 51 / 0.12)}
+.pg-four{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.pg-four li{display:flex;align-items:center;gap:12px;font-size:17px}
+.pg-four i{flex:0 0 auto;width:14px;height:14px;border-radius:50%;border:2px solid #b9a3d9;box-sizing:border-box}
+.pg-four li.on i{background:#5b3a8c;border-color:#5b3a8c}
+.pg-four li.on span{font-weight:600}
+.pg-four small{margin-left:auto;font-size:14px;color:#7e5f89}
+.pg-quote{margin:0;font-family:Spectral,Georgia,serif;font-style:italic;font-weight:600;font-size:25px;line-height:1.3;letter-spacing:-0.015em;color:#5b3a8c;overflow-wrap:anywhere}
+.pg-private{margin:0;padding:22px 24px;background:#f3eff8;border-left:4px solid #5b3a8c;border-radius:12px}
+.pg-private p{margin:0 0 8px;font-size:17px;line-height:1.55}
+.pg-private p:last-child{margin:0}
+.pg-private .pg-note{font-size:14px;color:#7e5f89}
+.pg-qs{margin:0;padding:0;list-style:none;counter-reset:q}
+.pg-qs li{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid rgb(42 33 51 / 0.12);counter-increment:q}
+.pg-qs li:first-child{border-top:0;padding-top:0}
+.pg-qs li::before{content:counter(q, decimal-leading-zero);font-family:Spectral,Georgia,serif;font-weight:600;font-size:34px;line-height:1;color:transparent;-webkit-text-stroke:1.5px #8c6fb5}
+.pg-qs li:last-child::before{color:#5b3a8c;-webkit-text-stroke:0}
+.pg-qs span{font-family:Spectral,Georgia,serif;font-weight:600;font-size:22px;line-height:1.3;letter-spacing:-0.01em;overflow-wrap:anywhere}
+.pg-ticks{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pg-ticks li{position:relative;padding-left:30px;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.pg-ticks li::before{content:"";position:absolute;left:4px;top:4px;width:7px;height:13px;border:solid #5b3a8c;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.pg-steps{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pg-steps li{padding:14px 18px;background:#ffffff;border:1px solid rgb(42 33 51 / 0.12);border-radius:12px;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.pg-steps a{color:#5b3a8c;font-weight:600;text-underline-offset:3px}
+.pg-learn{margin:0;padding:0 0 0 22px;display:grid;gap:8px;font-size:17px;line-height:1.5}
+.pg-learn li{overflow-wrap:anywhere}
+.pg-foot{padding:32px 44px 36px;background:#f3eff8;border-top:1px solid rgb(42 33 51 / 0.12)}
+.pg-foot .pg-wm{margin:0;font-family:Spectral,Georgia,serif;font-weight:600;font-size:22px;letter-spacing:-0.02em;color:#2a2133}
+.pg-foot .pg-made{margin:6px 0 0;font-size:15px;color:#7e5f89}
+.pg-foot .pg-made a{color:#5b3a8c}
+.pg-foot .pg-legal{margin:18px 0 0;padding-top:16px;border-top:1px solid rgb(42 33 51 / 0.12);font-size:13px;line-height:1.6;color:#7e5f89}
+.pg-empty{padding:44px;font-size:17px;color:#7e5f89}
+@media (max-width:640px){
+  .pg-mast{padding:36px 22px 32px}
+  .pg-band,.pg-foot{padding:28px 22px}
+  .pg-grid{grid-template-columns:1fr}
+  .pg-grid > .pg-band + .pg-band{border-left:0}
+  .pg-qs li{grid-template-columns:48px 1fr}
+  .pg-qs li::before{font-size:28px}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap"><span class="wordmark">She Has Leverage</span></div></header>
@@ -141,9 +197,9 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
   <section class="hero">
     <div class="rule"></div>
     <h1>Is investing in a venture fund <em>right for me?</em></h1>
-    <p class="lede">Your page for tonight. Fill it in as the session goes: a few taps in each part, very little writing. At the end you have one page to keep, with every free resource in one place.</p>
-    <p class="disclaim"><b>Education, not investment advice.</b> This page helps you think. It doesn’t tell you what to do with your money, and no fund is recommended. Only you can answer the question at the top.</p>
-    <p class="privacy">Your answers save in this browser. When you press “See my page,” your picks are shared with Christine, with your first name if you add one, so she can see what the room cares about. Your answers about how long your money can be away are never shared. Your email is shared only if you add it in the last step.</p>
+    <p class="lede">Your page for tonight. Fill it in as the session goes. At the end you have one page to keep, with every free resource in one place.</p>
+    <p class="disclaim">For educational and informational purposes only. She Has Leverage does not provide investment advice or recommend securities or investment strategies.</p>
+    <p class="privacy">Your answers save in this browser. When you press “See my page,” your picks are shared with Christine so she can see what the room cares about. Your answers about your money are never shared.</p>
   </section>
 
   <section id="form-view" aria-label="Your page, part by part">
@@ -155,7 +211,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
         <fieldset>
           <legend>Where do I stand on venture investing right now?</legend>
           <div class="big3">
-            <label class="big"><input type="radio" name="start" value="Yes"><span><b>Yes</b><small>I’m ready to go deeper: whether venture fits my financial future, and how to evaluate a fund</small></span></label>
+            <label class="big"><input type="radio" name="start" value="Yes"><span><b>Yes</b><small>I’m ready to go deeper and explore whether venture fits my financial future and how to evaluate a fund.</small></span></label>
             <label class="big"><input type="radio" name="start" value="Maybe"><span><b>Maybe</b><small>I’m curious and want to learn more first</small></span></label>
             <label class="big"><input type="radio" name="start" value="Not right now"><span><b>Not right now</b><small>I’m setting this aside for now</small></span></label>
           </div>
@@ -166,7 +222,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
         <div class="step-head"><span class="step-num">1</span><h2>What I want to see exist</h2><span class="mins">At the start</span></div>
         <p class="hint">What companies do you want to see exist? Your money can help start them.</p>
         <fieldset>
-          <legend>Pick up to three</legend>
+          <legend>Pick any</legend>
           <div class="chips">
             <label class="chip"><input type="checkbox" name="exist" value="Women’s health"><span>Women’s health</span></label>
             <label class="chip"><input type="checkbox" name="exist" value="Climate and energy"><span>Climate and energy</span></label>
@@ -189,13 +245,13 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
 
       <div class="step">
         <div class="step-head"><span class="step-num">2</span><h2>Where I stand</h2><span class="mins">How a fund works</span></div>
-        <p class="hint">Nothing to answer here. Most venture funds can only take accredited investors, and you can check privately.</p>
+        <p class="hint">Most venture funds can only take accredited investors, and you can check privately.</p>
         <div class="res"><b>Accreditation Tracker</b><small>Free, private, about four minutes. Fine to do after the session.</small><a class="go" href="https://shehasleverage.com/free-tools/accreditation-tracker" target="_blank" rel="noopener">Open the Accreditation Tracker</a><span class="tab">Opens in a new tab. Your page stays here.</span></div>
       </div>
 
       <div class="step">
         <div class="step-head"><span class="step-num">3</span><h2>What I have available to me today</h2><span class="mins">How a fund works</span></div>
-        <p class="hint">Private markets run on four things. Tick the ones you have today. Ticking none is a real answer.</p>
+        <p class="hint">Private markets run on four things, and it’s ok if you don’t have any of them today. I didn’t when I began considering investing.</p>
         <fieldset>
           <legend>Pick any that apply</legend>
           <div class="opts">
@@ -205,7 +261,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
             <label class="opt"><input type="checkbox" name="have" value="Network"><span>Network<small>I know other investors I can learn from and invest beside</small></span></label>
           </div>
         </fieldset>
-        <div class="note" style="margin:22px 0 4px"><p style="margin:0 0 6px;font-weight:600;color:#5b3a8c">A note from Christine</p><p style="margin:0">I had limited Access, Expertise, Time and Network, which is why investing in a venture fund over angel investing was the right choice for me. Selecting fund managers who had the access, expertise and network I wanted to learn from made more sense. I plan to do angel investing in the future, as I keep learning how funds evaluate companies and have more spare time.</p></div>
+        <div class="note" style="margin:22px 0 4px"><p style="margin:0 0 6px;font-weight:600;color:#5b3a8c">A note from Christine</p><p style="margin:0">I had limited Access, Expertise, Time, and Network, which is why investing in a venture fund was the right choice for me. Selecting fund managers who had the access, expertise, and network I wanted allowed me to achieve my personal private market investing goals with confidence.</p></div>
         <fieldset>
           <legend>So I’d rather</legend>
           <div class="opts">
@@ -264,7 +320,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
 
       <div class="step">
         <div class="step-head"><span class="step-num">6</span><h2>Where I stand today</h2><span class="mins">At the end</span></div>
-        <p class="cheer">You know more than you did an hour ago. There’s no right answer here, only where you are today, and any of the three is a good one.</p>
+        <p class="cheer">There’s no right answer here, only where you are today. Pick any of the following learnings from our session.</p>
         <fieldset>
           <legend>What feels clearer after tonight (pick any)</legend>
           <div class="opts">
@@ -279,7 +335,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
         <fieldset>
           <legend>Where do I stand on venture investing right now?</legend>
           <div class="big3">
-            <label class="big"><input type="radio" name="answer" value="Yes"><span><b>Yes</b><small>I’m ready to go deeper: whether venture fits my financial future, and how to evaluate a fund</small></span></label>
+            <label class="big"><input type="radio" name="answer" value="Yes"><span><b>Yes</b><small>I’m ready to go deeper and explore whether venture fits my financial future and how to evaluate a fund.</small></span></label>
             <label class="big"><input type="radio" name="answer" value="Maybe"><span><b>Maybe</b><small>I’m curious and want to learn more first</small></span></label>
             <label class="big"><input type="radio" name="answer" value="Not right now"><span><b>Not right now</b><small>I’m setting this aside for now</small></span></label>
           </div>
@@ -287,8 +343,8 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
         <fieldset>
           <legend>One small next step I could take (pick any)</legend>
           <div class="opts">
-            <label class="opt"><input type="checkbox" name="steps" value="Check where I stand with the Accreditation Tracker"><span>Check where I stand with the Accreditation Tracker</span></label>
-            <label class="opt"><input type="checkbox" name="steps" value="Try the Venture Commitment Explorer"><span>Try the Venture Commitment Explorer</span></label>
+            <label class="opt"><input type="checkbox" name="steps" value="Check where I stand with the Accreditation Tracker"><span>Check where I stand with the <a href="https://shehasleverage.com/free-tools/accreditation-tracker" target="_blank" rel="noopener">Accreditation Tracker</a></span></label>
+            <label class="opt"><input type="checkbox" name="steps" value="Try the Venture Commitment Explorer"><span>Try the <a href="https://shehasleverage.com/free-tools/venture-commitment-explorer" target="_blank" rel="noopener">Venture Commitment Explorer</a></span></label>
             <label class="opt"><input type="checkbox" name="steps" value="Read the guide before my first conversation with a fund"><span>Read the guide before my first conversation with a fund</span></label>
             <label class="opt"><input type="checkbox" name="steps" value="Ask someone I know who invests in funds how they started"><span>Ask someone I know who invests in funds how they started</span></label>
             <label class="opt"><input type="checkbox" name="steps" value="Look at the January cohort of the Aligned Capital Program"><span>Look at the <a href="https://shehasleverage.com/program" target="_blank" rel="noopener">January cohort of the Aligned Capital Program</a></span></label>
@@ -326,9 +382,11 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
   </section>
 
   <section id="page-view" hidden aria-label="Your page">
+    <p class="note" id="cohort-jump" hidden style="margin:0 0 20px">You picked the January cohort as your next step. <a href="#send-form">Add your email below</a> and I’ll send you the details.</p>
     <div class="page" id="page"></div>
     <div class="actions">
       <button type="button" class="btn" id="download">Download my page</button>
+      <button type="button" class="linkbtn" id="share-img">Download an image to share</button>
       <button type="button" class="linkbtn" id="print">Print or save as PDF</button>
       <button type="button" class="linkbtn" id="copy">Copy as text</button>
       <button type="button" class="linkbtn" id="edit">Edit my answers</button>
@@ -342,6 +400,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       <div class="program" id="program">
         <p style="margin:0"><b>Want to keep going?</b> The Aligned Capital Program is where you apply what you wrote tonight to a venture fund, with a group: four weeks, January 11 to February 5, 2027, with a live session each Friday. Enrollment closes Sunday, January 10. <a href="https://shehasleverage.com/program" target="_blank" rel="noopener">See the program</a> or <a href="https://shehasleverage.com/book-a-call?from=workshop-page" target="_blank" rel="noopener">book 20 minutes with me</a>.</p>
       </div>
+      <p class="note" id="cohort-hint" hidden>You picked the January cohort as your next step, so I’ve ticked the box below. Add your email and I’ll send you the details.</p>
       <label class="consent"><input type="checkbox" id="contact" name="contact"><span>Send me the January cohort details. No commitment to enroll.</span></label>
       <div class="field">
         <label class="lab" for="email">Email (needed only if you’d like a reply)</label>
@@ -349,9 +408,6 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       </div>
       <label class="consent"><input type="checkbox" id="consent" name="consent"><span>Yes, you can also add me to the She Has Leverage newsletter. Unsubscribe anytime.</span></label>
       <div class="hp" aria-hidden="true"><label for="botcheck">Leave this empty</label><input type="checkbox" id="botcheck" name="botcheck" tabindex="-1"></div>
-      <div class="sentbox">
-        <p><b>What this step adds:</b> your email if you give it, whether you asked for the cohort details, and whether you ticked the newsletter box, alongside the same picks as before. Your answers about how long your money can be away are never sent.</p>
-      </div>
       <div class="actions">
         <button type="button" class="btn" id="send">Send to Christine</button>
       </div>
@@ -389,7 +445,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
   var SOURCE = "workshop-2026-12-09";
 
   var KEY = "shl-first-page-v4";
-  var LINKS = { "Look at the January cohort of the Aligned Capital Program": "https://shehasleverage.com/program", "Book 20 minutes with Christine to get the rest of my questions answered": "https://shehasleverage.com/book-a-call?from=workshop-page" };
+  var LINKS = { "Check where I stand with the Accreditation Tracker": "https://shehasleverage.com/free-tools/accreditation-tracker", "Try the Venture Commitment Explorer": "https://shehasleverage.com/free-tools/venture-commitment-explorer", "Look at the January cohort of the Aligned Capital Program": "https://shehasleverage.com/program", "Book 20 minutes with Christine to get the rest of my questions answered": "https://shehasleverage.com/book-a-call?from=workshop-page" };
   var DISCLAIMER = "For educational and informational purposes only. She Has Leverage does not provide investment advice or recommend securities or investment strategies.";
   var f = document.getElementById("f");
   var sendForm = document.getElementById("send-form");
@@ -421,10 +477,10 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       name: val("name"),
       contact: document.getElementById("contact").checked, email: val("email"),
       consent: document.getElementById("consent").checked,
-      sent: !!(state.sent), autoSent: !!(state.autoSent)
+      sent: !!(state.sent), autoSent: !!(state.autoSent), contactTouched: !!(state.contactTouched)
     };
   }
-  var state = { sent: false, autoSent: false };
+  var state = { sent: false, autoSent: false, contactTouched: false };
 
   function save(){
     try { window.localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) { /* convenience only */ }
@@ -447,6 +503,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     document.getElementById("contact").checked = !!d.contact;
     state.sent = !!d.sent;
     state.autoSent = !!d.autoSent;
+    state.contactTouched = !!d.contactTouched;
   }
 
   function limit(name, max, msgId){
@@ -456,7 +513,6 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
   }
 
   function refresh(){
-    limit("exist", 3, "exist-msg");
     var h = one(f, "horizon");
     document.getElementById("horizon-note").hidden = !(h === "Under 5 years" || h === "5 to 10 years");
     var st = one(f, "start"); var echo = document.getElementById("start-echo");
@@ -485,7 +541,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     if (d.horizon) { time.push("I could leave this money invested for " + lower(d.horizon) + "."); }
     if (d.peace) { time.push("If it went to zero, would my plans and lifestyle still hold? " + d.peace + "."); }
     var mine = [];
-    var said = {"Yes": "I’m ready to go deeper: whether venture fits my financial future, and how to evaluate a fund.", "Maybe": "I’m curious and want to learn more first.", "Not right now": "I’m setting this aside for now."};
+    var said = {"Yes": "I’m ready to go deeper and explore whether venture fits my financial future and how to evaluate a fund.", "Maybe": "I’m curious and want to learn more first.", "Not right now": "I’m setting this aside for now."};
     if (d.start) { mine.push("Started at: " + d.start + ". " + said[d.start]); }
     if (d.answer) { mine.push("Today: " + d.answer + ". " + said[d.answer]); }
     var have = d.have.slice(); if (!have.length && d.seat) { have.push("None of the four yet"); }
@@ -513,16 +569,246 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     return b;
   }
 
+  var SESSION = "Is Investing in a Venture Fund Right for You?";
+  var FOUR = [["Access","Seeing companies early"],["Expertise","Judging a company"],["Time","Hours to find and vet"],["Network","Investors to learn from"]];
+
+  function list(cls, items, linkify){
+    var ul = el("ul", cls);
+    items.forEach(function(t){
+      var li = el("li");
+      if (linkify && LINKS[t]) { var a = el("a", "", t); a.href = LINKS[t]; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); }
+      else if (cls === "pg-qs") { li.appendChild(el("span", "", t)); }
+      else { li.textContent = t; }
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  function band(kicker, extraCls){
+    var b = el("section", "pg-band" + (extraCls ? " " + extraCls : ""));
+    b.appendChild(el("p", "pg-kick", kicker));
+    return b;
+  }
+
   function render(){
     var d = read();
     page.textContent = "";
+    var pg = el("article", "pg");
+    var said = {"Yes": "I’m ready to go deeper and explore whether venture fits my financial future and how to evaluate a fund.", "Maybe": "I’m curious and want to learn more first.", "Not right now": "I’m setting this aside for now."};
+
+    /* Masthead */
+    var mast = el("header", "pg-mast");
+    mast.appendChild(el("div", "pg-rule"));
+    mast.appendChild(el("p", "pg-label", "My first draft"));
     var h = el("h1");
     h.appendChild(document.createTextNode("Is investing in a venture fund "));
     h.appendChild(el("em", "", "right for me?"));
-    page.appendChild(h);
-    page.appendChild(el("p", "byline", "A first draft" + (d.name ? " by " + d.name : "") + ", " + today() + "."));
-    sections(d).forEach(function(s){ page.appendChild(block(s[0], s[1])); });
-    page.appendChild(el("p", "fine", "From the She Has Leverage session, Is Investing in a Venture Fund Right for You? " + DISCLAIMER));
+    mast.appendChild(h);
+    var by = el("p", "pg-by");
+    if (d.name) { by.appendChild(document.createTextNode("By ")); by.appendChild(el("b", "", d.name)); by.appendChild(document.createTextNode(", " + today())); }
+    else { by.textContent = today(); }
+    mast.appendChild(by);
+    pg.appendChild(mast);
+
+    var any = false;
+
+    /* Where I stand */
+    if (d.answer || d.start) {
+      any = true;
+      var st = band("Where I stand", "lilac");
+      var arc = el("div", "pg-arc");
+      if (d.start && d.answer && d.start !== d.answer) {
+        var s1 = el("div", "pg-stop"); s1.appendChild(el("small", "", "I started at")); s1.appendChild(el("b", "", d.start)); arc.appendChild(s1);
+        arc.appendChild(el("div", "pg-link"));
+      }
+      var now = d.answer || d.start;
+      var s2 = el("div", "pg-stop now"); s2.appendChild(el("small", "", d.answer ? "Today" : "Where I started")); s2.appendChild(el("b", "", now)); arc.appendChild(s2);
+      st.appendChild(arc);
+      if (said[now]) { st.appendChild(el("p", "pg-said", said[now])); }
+      pg.appendChild(st);
+    }
+
+    /* What I want to see exist */
+    var exist = d.exist.slice(); if (d.existOwn) { exist.push(d.existOwn); }
+    if (exist.length) { any = true; var ex = band("What I want to see exist"); ex.appendChild(list("pg-chips", exist)); pg.appendChild(ex); }
+
+    /* What I have today + I'd rather */
+    if (d.have.length || d.seat) {
+      any = true;
+      var grid = el("div", "pg-grid");
+      var hv = band("What I have today");
+      var four = el("ul", "pg-four");
+      FOUR.forEach(function(f4){
+        var on = d.have.indexOf(f4[0]) !== -1;
+        var li = el("li", on ? "on" : ""); li.appendChild(el("i")); li.appendChild(el("span", "", f4[0])); li.appendChild(el("small", "", on ? "Have" : "To build"));
+        four.appendChild(li);
+      });
+      hv.appendChild(four);
+      grid.appendChild(hv);
+      if (d.seat) { var rt = band("I’d rather"); rt.appendChild(el("p", "pg-quote", d.seat)); grid.appendChild(rt); }
+      pg.appendChild(grid);
+    }
+
+    /* How long this money can be away (private) */
+    if (d.horizon || d.peace) {
+      any = true;
+      var tm = band("How long this money can be away");
+      var box = el("div", "pg-private");
+      if (d.horizon) { box.appendChild(el("p", "", "I could leave this money invested for " + lower(d.horizon) + ".")); }
+      if (d.peace) { box.appendChild(el("p", "", "If it went to zero, would my plans and lifestyle still hold? " + d.peace + ".")); }
+      box.appendChild(el("p", "pg-note", "Only on this page. Never sent to anyone."));
+      tm.appendChild(box);
+      pg.appendChild(tm);
+    }
+
+    /* Questions for a fund manager */
+    var asks = d.asks.slice(); if (d.firstOwn) { asks.push(d.firstOwn); }
+    if (asks.length) { any = true; var qs = band("What I’d ask a fund manager"); qs.appendChild(list("pg-qs", asks)); pg.appendChild(qs); }
+
+    /* Clearer + learn next */
+    var learn = d.learn.slice(); if (d.learnOwn) { learn.push(d.learnOwn); }
+    if (d.clearer.length || learn.length) {
+      any = true;
+      var g2 = el("div", "pg-grid");
+      if (d.clearer.length) { var cl = band("Clearer after tonight"); cl.appendChild(list("pg-ticks", d.clearer)); g2.appendChild(cl); }
+      if (learn.length) { var ln = band("What I want to learn next"); ln.appendChild(list("pg-learn", learn)); g2.appendChild(ln); }
+      if (g2.children.length === 1) { pg.appendChild(g2.firstChild); } else { pg.appendChild(g2); }
+    }
+
+    /* Next small step */
+    if (d.steps.length) { any = true; var ns = band("My next small step", "lilac"); ns.appendChild(list("pg-steps", d.steps, true)); pg.appendChild(ns); }
+
+    if (!any) { pg.appendChild(el("p", "pg-empty", "Nothing filled in yet. Go back to your answers, and your page will build itself here.")); }
+
+    /* Footer */
+    var ft = el("footer", "pg-foot");
+    ft.appendChild(el("p", "pg-wm", "She Has Leverage"));
+    var made = el("p", "pg-made");
+    made.appendChild(document.createTextNode("Made at the workshop “" + SESSION + "” "));
+    var site = el("a", "", "shehasleverage.com"); site.href = "https://shehasleverage.com"; site.target = "_blank"; site.rel = "noopener";
+    made.appendChild(site);
+    ft.appendChild(made);
+    ft.appendChild(el("p", "pg-legal", DISCLAIMER));
+    pg.appendChild(ft);
+
+    page.appendChild(pg);
+  }
+
+  /* A 1080 x 1350 image for LinkedIn. It leaves out the money answers and the four things they have today. */
+  function wrapLines(ctx, text, maxW){
+    var words = String(text).split(/\s+/), lines = [], line = "";
+    words.forEach(function(w){
+      var t = line ? line + " " + w : w;
+      if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else { line = t; }
+    });
+    if (line) { lines.push(line); }
+    return lines;
+  }
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function shareCanvas(){
+    var d = read();
+    var W = 1080, H = 1350, M = 88;
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d");
+    var SERIF = "Spectral, Georgia, serif", SANS = "'Schibsted Grotesk', system-ui, sans-serif";
+
+    x.fillStyle = "#f3eff8"; x.fillRect(0, 0, W, H);
+
+    /* Masthead */
+    x.fillStyle = "#5b3a8c"; x.fillRect(M, 96, 64, 3);
+    x.textBaseline = "alphabetic";
+    x.font = "600 26px " + SANS; x.fillStyle = "#5b3a8c";
+    x.fillText("My first draft", M, 156);
+    x.font = "600 70px " + SERIF; x.fillStyle = "#2a2133";
+    var y = 236;
+    wrapLines(x, "Is investing in a venture fund", W - 2 * M).forEach(function(l){ x.fillText(l, M, y); y += 76; });
+    x.font = "italic 600 70px " + SERIF; x.fillStyle = "#5b3a8c";
+    x.fillText("right for me?", M, y); y += 58;
+    x.font = "400 26px " + SANS; x.fillStyle = "#7e5f89";
+    x.fillText((d.name ? "By " + d.name + ", " : "") + today(), M, y); y += 48;
+
+    /* Card: measured first, then drawn centred between the masthead and the footer band */
+    var footH = 176, cardX = M - 24, cardW = W - 2 * (M - 24), cx = cardX + 52, cw = cardW - 104;
+    var exist = d.exist.slice(); if (d.existOwn) { exist.push(d.existOwn); }
+    var asks = d.asks.slice(); if (d.firstOwn) { asks.unshift(d.firstOwn); }
+    var now = d.answer || d.start;
+    function body(top, draw){
+      var yy = top + 76;
+      function kicker(t){ x.font = "600 24px " + SANS; if (draw) { x.fillStyle = "#5b3a8c"; x.fillText(t, cx, yy); } }
+      var first = true;
+      function gap(){ if (!first) { yy += 64; } first = false; }
+      if (exist.length) {
+        gap(); kicker("What I want to see exist"); yy += 26;
+        x.font = "600 28px " + SERIF;
+        var px = cx, rowH = 58, rows = 1;
+        for (var i = 0; i < exist.length; i++) {
+          var t = exist[i]; var tw = Math.min(x.measureText(t).width, cw - 44) + 44;
+          if (px + tw > cx + cw) { if (rows === 3) { break; } px = cx; yy += rowH + 12; rows++; }
+          if (draw) {
+            roundRect(x, px, yy, tw, rowH, 29); x.fillStyle = "#fcfafe"; x.fill(); x.strokeStyle = "rgba(42,33,51,0.14)"; x.lineWidth = 1; x.stroke();
+            x.fillStyle = "#2a2133"; x.fillText(t, px + 22, yy + 39, cw - 44);
+          }
+          px += tw + 12;
+        }
+        yy += rowH;
+      }
+      if (asks.length) {
+        gap(); yy += 24; kicker("The first question I’d ask a fund manager"); yy += 30;
+        x.font = "italic 600 38px " + SERIF;
+        wrapLines(x, "“" + asks[0] + "”", cw).slice(0, 3).forEach(function(l, k){ yy += (k ? 48 : 34); if (draw) { x.fillStyle = "#2a2133"; x.fillText(l, cx, yy); } });
+      }
+      if (now) {
+        gap(); yy += 24; kicker("Where I stand today"); yy += 58;
+        x.font = "italic 600 52px " + SERIF;
+        if (draw) { x.fillStyle = "#5b3a8c"; x.fillText(now, cx, yy); }
+        if (d.start && d.answer && d.start !== d.answer) {
+          var nw = x.measureText(now).width;
+          x.font = "400 24px " + SANS;
+          if (draw) { x.fillStyle = "#7e5f89"; x.fillText("I started tonight at " + d.start + ".", cx + nw + 28, yy - 8); }
+        }
+      }
+      return yy + 64;
+    }
+    var cardH = body(0, false);
+    var room = (H - footH) - y;
+    var cardY = y + Math.max(24, (room - cardH) / 2 - 8);
+    x.save(); x.shadowColor = "rgba(42,33,51,0.18)"; x.shadowBlur = 48; x.shadowOffsetY = 18;
+    roundRect(x, cardX, cardY, cardW, cardH, 24); x.fillStyle = "#ffffff"; x.fill(); x.restore();
+    roundRect(x, cardX, cardY, cardW, cardH, 24); x.strokeStyle = "rgba(42,33,51,0.12)"; x.lineWidth = 1; x.stroke();
+    body(cardY, true);
+
+    /* Footer band: plum with dot grain */
+    var fy = H - footH;
+    x.fillStyle = "#2a2133"; x.fillRect(0, fy, W, footH);
+    x.fillStyle = "rgba(255,255,255,0.07)";
+    for (var gy = fy; gy < H; gy += 4) { for (var gx = 0; gx < W; gx += 4) { x.fillRect(gx, gy, 1, 1); } }
+    x.font = "600 38px " + SERIF; x.fillStyle = "#ffffff"; x.fillText("She Has Leverage", M, fy + 76);
+    x.font = "400 24px " + SANS; x.fillStyle = "#e8def5"; x.fillText("Made at the workshop “" + SESSION + "”", M, fy + 120);
+    x.font = "600 24px " + SANS; x.fillStyle = "#b9a3d9"; x.textAlign = "right"; x.fillText("shehasleverage.com", W - M, fy + 76); x.textAlign = "left";
+    return c;
+  }
+  function downloadShareImage(){
+    var d = read();
+    if (!d.exist.length && !d.existOwn && !d.asks.length && !d.firstOwn && !d.answer && !d.start) {
+      pageMsg.textContent = "Pick what you want to see exist in part 1 first, so your image has something to show."; return;
+    }
+    var fonts = [];
+    try { fonts = ["600 70px Spectral", "italic 600 70px Spectral", "600 24px 'Schibsted Grotesk'", "400 24px 'Schibsted Grotesk'"].map(function(f){ return document.fonts.load(f); }); } catch (e) { fonts = []; }
+    Promise.all(fonts).catch(function(){}).then(function(){
+      try {
+        var c = shareCanvas();
+        c.toBlob(function(blob){
+          if (!blob) { pageMsg.textContent = "The image didn’t save. Try Print or save as PDF instead."; return; }
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a"); a.href = url; a.download = "my-venture-page.png";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+          pageMsg.textContent = "Your image is downloading, sized for a LinkedIn post. It leaves out your answers about money.";
+        }, "image/png");
+      } catch (e) { pageMsg.textContent = "The image didn’t save. Try Print or save as PDF instead."; }
+    });
   }
 
   function asText(){
@@ -539,19 +825,14 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
   }
 
   function standalone(){
-    var css = "body{margin:0;background:#fff;color:#2a2133;font-family:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:18px;line-height:1.55}"
-      + ".page{max-width:760px;margin:0 auto;padding:48px 24px}"
-      + "h1{font-family:Spectral,Georgia,serif;font-weight:600;font-size:44px;line-height:1.05;letter-spacing:-0.03em;margin:0}"
-      + "h1 em{font-style:italic;color:#5b3a8c}.byline{color:#7e5f89;margin:14px 0 0}"
-      + ".block{padding:22px 0 0;margin-top:22px;border-top:1px solid rgb(42 33 51 / 0.14)}"
-      + ".block h3{font-size:16px;font-weight:600;color:#5b3a8c;margin:0 0 8px}"
-      + ".block p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.block ul{margin:0;padding-left:22px}.block li{margin:4px 0}"
-      + ".empty{color:#7e5f89;font-style:italic}"
-      + ".fine{font-size:14px;color:#7e5f89;margin:28px 0 0;padding-top:18px;border-top:1px solid rgb(42 33 51 / 0.14)}";
+    var css = "body{margin:0;background:#f3eff8;padding:40px 16px}"
+      + ".page{max-width:820px;margin:0 auto;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -36px rgba(42,33,51,0.45)}"
+      + "@media print{body{background:#fff;padding:0}.page{box-shadow:none;border-radius:0}}"
+      + document.getElementById("page-css").textContent;
     return "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
       + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
       + "<title>Is investing in a venture fund right for me?</title>"
-      + "<link href=\"https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Spectral:ital,wght@0,600;1,600&display=swap\" rel=\"stylesheet\">"
+      + "<link href=\"https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400;1,600&family=Schibsted+Grotesk:wght@400..700&display=swap\" rel=\"stylesheet\">"
       + "<style>" + css + "</style></head><body><div class=\"page\">" + page.innerHTML + "</div></body></html>";
   }
 
@@ -628,7 +909,19 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
         .catch(function(){ state.autoSent = false; save(); });
     } catch (e) { state.autoSent = false; save(); }
   }
-  function seePage(ev){ if (ev) { ev.preventDefault(); } save(); render(); show("page"); sentState(); autoSend(); }
+  /* If they picked the January cohort as a next step, tick "Send me the details" for them (once; they can untick it) and point them to the email field. */
+  var COHORT = "Look at the January cohort of the Aligned Capital Program";
+  var EMAIL_LABEL = "Email (needed only if you’d like a reply)";
+  function cohortPrefill(){
+    var wants = all(f, "steps").indexOf(COHORT) !== -1;
+    var show = wants && !state.sent;
+    document.getElementById("cohort-hint").hidden = !show;
+    document.getElementById("cohort-jump").hidden = !show;
+    document.querySelector('label[for="email"]').textContent = show ? "Your email, so I can send you the cohort details" : EMAIL_LABEL;
+    if (!state.contactTouched) { document.getElementById("contact").checked = show; }
+  }
+  document.getElementById("contact").addEventListener("change", function(){ state.contactTouched = true; save(); });
+  function seePage(ev){ if (ev) { ev.preventDefault(); } cohortPrefill(); save(); render(); show("page"); sentState(); autoSend(); }
   f.addEventListener("submit", seePage);
   document.getElementById("see").addEventListener("click", seePage);
 
@@ -658,7 +951,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
   document.getElementById("edit").addEventListener("click", function(){ show("form"); });
 
   document.getElementById("clear").addEventListener("click", function(){
-    f.reset(); sendForm.reset(); state.sent = false; sendBtn.disabled = false; sendMsg.textContent = "";
+    f.reset(); sendForm.reset(); state.sent = false; state.contactTouched = false; document.getElementById("cohort-hint").hidden = true; document.getElementById("cohort-jump").hidden = true; document.querySelector('label[for="email"]').textContent = EMAIL_LABEL; sendBtn.disabled = false; sendMsg.textContent = "";
     try { window.localStorage.removeItem(KEY); } catch (e) { /* no-op */ }
     refresh();
   });
@@ -674,6 +967,8 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       pageMsg.textContent = "Your page is downloading. Open the file in any browser.";
     } catch (e) { pageMsg.textContent = "The download didn’t start. Use Copy as text and paste it into a note."; }
   });
+
+  document.getElementById("share-img").addEventListener("click", downloadShareImage);
 
   document.getElementById("print").addEventListener("click", function(){
     try { window.print(); } catch (e) { pageMsg.textContent = "Printing isn’t available here. Use Copy as text."; }
@@ -696,6 +991,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
   if (framed) {
     document.getElementById("download").hidden = true;
     document.getElementById("print").hidden = true;
+    document.getElementById("share-img").hidden = true;
     sendBtn.disabled = true;
     document.getElementById("framed-note").hidden = false;
   }
