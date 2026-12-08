@@ -721,11 +721,18 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     x.textBaseline = "alphabetic";
     x.font = "600 26px " + SANS; x.fillStyle = "#5b3a8c";
     x.fillText("My first draft", M, 156);
+    var y = 236, LH = 78, maxW = W - 2 * M;
     x.font = "600 70px " + SERIF; x.fillStyle = "#2a2133";
-    var y = 236;
-    wrapLines(x, "Is investing in a venture fund", W - 2 * M).forEach(function(l){ x.fillText(l, M, y); y += 76; });
-    x.font = "italic 600 70px " + SERIF; x.fillStyle = "#5b3a8c";
-    x.fillText("right for me?", M, y); y += 58;
+    if (x.measureText("Is investing in a venture fund").width <= maxW) {
+      x.fillText("Is investing in a venture fund", M, y); y += LH;
+      x.font = "italic 600 70px " + SERIF; x.fillStyle = "#5b3a8c"; x.fillText("right for me?", M, y);
+    } else {
+      /* Keep "fund" with the italic clause so no word sits alone on a line */
+      x.fillText("Is investing in a venture", M, y); y += LH;
+      var lead = "fund "; x.fillText(lead, M, y); var lw = x.measureText(lead).width;
+      x.font = "italic 600 70px " + SERIF; x.fillStyle = "#5b3a8c"; x.fillText("right for me?", M + lw, y);
+    }
+    y += 58;
     x.font = "400 26px " + SANS; x.fillStyle = "#7e5f89";
     x.fillText((d.name ? "By " + d.name + ", " : "") + today(), M, y); y += 48;
 
