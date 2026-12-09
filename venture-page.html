@@ -274,7 +274,30 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">4</span><h2>What I want beyond the money</h2><span class="mins">How a fund works</span></div>
+        <div class="step-head"><span class="step-num">4</span><h2>How long this money can be away</h2><span class="mins">What I’d be committing to</span></div>
+        <div class="res"><b>Venture Commitment Explorer</b><small>Free. See what a commitment could look like over time, about five minutes. Fine to do after the session.</small><a class="go" href="https://shehasleverage.com/free-tools/venture-commitment-explorer" target="_blank" rel="noopener">Open the Commitment Explorer</a><span class="tab">Opens in a new tab. Your page stays here.</span></div>
+        <fieldset>
+          <legend>I could leave this money invested for</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="horizon" value="Under 5 years"><span>Under 5 years</span></label>
+            <label class="opt"><input type="radio" name="horizon" value="5 to 10 years"><span>5 to 10 years</span></label>
+            <label class="opt"><input type="radio" name="horizon" value="10 years or more"><span>10 years or more</span></label>
+            <label class="opt"><input type="radio" name="horizon" value="I’m not sure yet"><span>I’m not sure yet</span></label>
+          </div>
+        </fieldset>
+        <p class="note" id="horizon-note" hidden>Most venture funds run ten years or more, and angel investments that pay off often take that long too. In both, you can’t ask for the money back early. Good to know now.</p>
+        <fieldset>
+          <legend>If this money went to zero, would my plans and lifestyle still hold?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="peace" value="Yes"><span>Yes</span></label>
+            <label class="opt"><input type="radio" name="peace" value="Not yet"><span>Not yet</span></label>
+            <label class="opt"><input type="radio" name="peace" value="I’m not sure"><span>I’m not sure</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">5</span><h2>What I want beyond the money</h2><span class="mins">What I’d be committing to</span></div>
         <p class="hint">Money back is never promised. What else could investing in venture add to your life? These are things you might want, not things a fund promises, and some funds offer more of them than others. That’s worth asking about in part 6.</p>
         <fieldset>
           <legend>Pick any</legend>
@@ -297,29 +320,6 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
           <label class="lab" for="beyond-own">Or in my own words (optional)</label>
           <input type="text" id="beyond-own" name="beyondOwn" placeholder="Something else I’d want from it">
         </div>
-      </div>
-
-      <div class="step">
-        <div class="step-head"><span class="step-num">5</span><h2>How long this money can be away</h2><span class="mins">What I’d be committing to</span></div>
-        <div class="res"><b>Venture Commitment Explorer</b><small>Free. See what a commitment could look like over time, about five minutes. Fine to do after the session.</small><a class="go" href="https://shehasleverage.com/free-tools/venture-commitment-explorer" target="_blank" rel="noopener">Open the Commitment Explorer</a><span class="tab">Opens in a new tab. Your page stays here.</span></div>
-        <fieldset>
-          <legend>I could leave this money invested for</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="horizon" value="Under 5 years"><span>Under 5 years</span></label>
-            <label class="opt"><input type="radio" name="horizon" value="5 to 10 years"><span>5 to 10 years</span></label>
-            <label class="opt"><input type="radio" name="horizon" value="10 years or more"><span>10 years or more</span></label>
-            <label class="opt"><input type="radio" name="horizon" value="I’m not sure yet"><span>I’m not sure yet</span></label>
-          </div>
-        </fieldset>
-        <p class="note" id="horizon-note" hidden>Most venture funds run ten years or more, and angel investments that pay off often take that long too. In both, you can’t ask for the money back early. Good to know now.</p>
-        <fieldset>
-          <legend>If this money went to zero, would my plans and lifestyle still hold?</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="peace" value="Yes"><span>Yes</span></label>
-            <label class="opt"><input type="radio" name="peace" value="Not yet"><span>Not yet</span></label>
-            <label class="opt"><input type="radio" name="peace" value="I’m not sure"><span>I’m not sure</span></label>
-          </div>
-        </fieldset>
       </div>
 
       <div class="step">
@@ -578,8 +578,8 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       ["What I want to see exist", exist],
       ["What I have today", have],
       ["I’d rather", d.seat],
-      ["What I want beyond the money", beyond],
       ["How long this money can be away", time],
+      ["What I want beyond the money", beyond],
       ["What I’d want to ask a fund manager", asks],
       ["What feels clearer after tonight", d.clearer],
       ["My next small step", d.steps],
@@ -677,10 +677,6 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       pg.appendChild(grid);
     }
 
-    /* What I want beyond the money */
-    var beyond = d.beyond.slice(); if (d.beyondOwn) { beyond.push(d.beyondOwn); }
-    if (beyond.length) { any = true; var bm = band("What I want beyond the money"); bm.appendChild(list("pg-chips", beyond)); pg.appendChild(bm); }
-
     /* How long this money can be away (private) */
     if (d.horizon || d.peace) {
       any = true;
@@ -692,6 +688,10 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       tm.appendChild(box);
       pg.appendChild(tm);
     }
+
+    /* What I want beyond the money */
+    var beyond = d.beyond.slice(); if (d.beyondOwn) { beyond.push(d.beyondOwn); }
+    if (beyond.length) { any = true; var bm = band("What I want beyond the money"); bm.appendChild(list("pg-chips", beyond)); pg.appendChild(bm); }
 
     /* Questions for a fund manager */
     var asks = d.asks.slice(); if (d.firstOwn) { asks.push(d.firstOwn); }
