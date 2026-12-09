@@ -274,7 +274,33 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">4</span><h2>How long this money can be away</h2><span class="mins">What I’d be committing to</span></div>
+        <div class="step-head"><span class="step-num">4</span><h2>What I want beyond the money</h2><span class="mins">How a fund works</span></div>
+        <p class="hint">Money back is never promised. What else could investing in venture add to your life? These are things you might want, not things a fund promises, and some funds offer more of them than others. That’s worth asking about in part 6.</p>
+        <fieldset>
+          <legend>Pick any</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="beyond" value="Feel confident in conversations about venture"><span>Feel confident in conversations about venture</span></label>
+            <label class="chip"><input type="checkbox" name="beyond" value="Put my money behind my values"><span>Put my money behind my values</span></label>
+            <label class="chip"><input type="checkbox" name="beyond" value="Shape what gets built"><span>Shape what gets built</span></label>
+            <label class="chip"><input type="checkbox" name="beyond" value="Grow my career through new skills and connections"><span>Grow my career through new skills and connections</span></label>
+            <label class="chip"><input type="checkbox" name="beyond" value="Build a diverse network of investors"><span>Build a diverse network of investors</span></label>
+            <label class="chip"><input type="checkbox" name="beyond" value="Learn from mentors who have done it"><span>Learn from mentors who have done it</span></label>
+            <label class="chip"><input type="checkbox" name="beyond" value="Show my family a new way to build wealth"><span>Show my family a new way to build wealth</span></label>
+            <label class="chip"><input type="checkbox" name="beyond" value="Get a front-row seat to new companies and ideas"><span>Get a front-row seat to new companies and ideas</span></label>
+            <label class="chip"><input type="checkbox" name="beyond" value="Learn what investors look for, in case I start a company"><span>Learn what investors look for, in case I start a company</span></label>
+            <label class="chip"><input type="checkbox" name="beyond" value="Give back through my investing"><span>Give back through my investing</span></label>
+            <label class="chip"><input type="checkbox" name="beyond" value="Advise or serve on the board of a startup"><span>Advise or serve on the board of a startup</span></label>
+            <label class="chip"><input type="checkbox" name="beyond" value="Work up to writing bigger checks"><span>Work up to writing bigger checks</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label class="lab" for="beyond-own">Or in my own words (optional)</label>
+          <input type="text" id="beyond-own" name="beyondOwn" placeholder="Something else I’d want from it">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">5</span><h2>How long this money can be away</h2><span class="mins">What I’d be committing to</span></div>
         <div class="res"><b>Venture Commitment Explorer</b><small>Free. See what a commitment could look like over time, about five minutes. Fine to do after the session.</small><a class="go" href="https://shehasleverage.com/free-tools/venture-commitment-explorer" target="_blank" rel="noopener">Open the Commitment Explorer</a><span class="tab">Opens in a new tab. Your page stays here.</span></div>
         <fieldset>
           <legend>I could leave this money invested for</legend>
@@ -297,7 +323,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">5</span><h2>What I’d want to ask a fund manager</h2><span class="mins">How I’d evaluate a fund</span></div>
+        <div class="step-head"><span class="step-num">6</span><h2>What I’d want to ask a fund manager</h2><span class="mins">How I’d evaluate a fund</span></div>
         <p class="hint">Pick any you’d want answered, or write your own.</p>
         <fieldset>
           <legend>Questions I’d ask</legend>
@@ -319,7 +345,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">6</span><h2>Where I stand today</h2><span class="mins">At the end</span></div>
+        <div class="step-head"><span class="step-num">7</span><h2>Where I stand today</h2><span class="mins">At the end</span></div>
         <p class="cheer">There’s no right answer here, only where you are today. Pick any of the following learnings from our session.</p>
         <fieldset>
           <legend>What feels clearer after tonight (pick any)</legend>
@@ -395,7 +421,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     <p class="note framed-note" id="framed-note" hidden>You’re seeing a preview inside another app, where downloading, printing and sending are switched off. Copy as text works here. On a normal web address all of it works.</p>
 
     <form class="last" id="send-form" novalidate>
-      <div class="step-head"><span class="step-num">7</span><h2>One last step, <em>if you’d like</em></h2></div>
+      <div class="step-head"><span class="step-num">8</span><h2>One last step, <em>if you’d like</em></h2></div>
       <p class="hint">Optional. This is the only part that carries your email.</p>
       <div class="program" id="program">
         <p style="margin:0"><b>Want to keep going?</b> The Aligned Capital Program is where you apply what you wrote tonight to a venture fund, with a group: four weeks, January 11 to February 5, 2027, with a live session each Friday. Enrollment closes Sunday, January 10. <a href="https://shehasleverage.com/program" target="_blank" rel="noopener">See the program</a> or <a href="https://shehasleverage.com/book-a-call?from=workshop-page" target="_blank" rel="noopener">book 20 minutes with me</a>.</p>
@@ -470,6 +496,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       start: one(f, "start"),
       exist: all(f, "exist"), existOwn: val("exist-own"),
       have: all(f, "have"), seat: one(f, "seat"),
+      beyond: all(f, "beyond"), beyondOwn: val("beyond-own"),
       horizon: one(f, "horizon"), peace: one(f, "peace"),
       asks: all(f, "asks"), firstOwn: val("first-own"),
       clearer: all(f, "clearer"), answer: one(f, "answer"), steps: all(f, "steps"),
@@ -490,9 +517,9 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     var d = null;
     try { d = JSON.parse(window.localStorage.getItem(KEY) || "null"); } catch (e) { d = null; }
     if (!d) { return; }
-    var text = { existOwn: "exist-own", firstOwn: "first-own", learnOwn: "learn-own", name: "name", email: "email" };
+    var text = { existOwn: "exist-own", beyondOwn: "beyond-own", firstOwn: "first-own", learnOwn: "learn-own", name: "name", email: "email" };
     Object.keys(text).forEach(function(k){ if (typeof d[k] === "string") { document.getElementById(text[k]).value = d[k]; } });
-    [["exist", f], ["have", f], ["asks", f], ["clearer", f], ["steps", f], ["learn", f]].forEach(function(p){
+    [["exist", f], ["have", f], ["beyond", f], ["asks", f], ["clearer", f], ["steps", f], ["learn", f]].forEach(function(p){
       var want = Array.isArray(d[p[0]]) ? d[p[0]] : [];
       p[1].querySelectorAll('input[name="' + p[0] + '"]').forEach(function(i){ i.checked = want.indexOf(i.value) !== -1; });
     });
@@ -536,6 +563,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
   function sections(d){
     var exist = d.exist.slice(); if (d.existOwn) { exist.push(d.existOwn); }
     var asks = d.asks.slice(); if (d.firstOwn) { asks.push(d.firstOwn); }
+    var beyond = d.beyond.slice(); if (d.beyondOwn) { beyond.push(d.beyondOwn); }
     var learn = d.learn.slice(); if (d.learnOwn) { learn.push(d.learnOwn); }
     var time = [];
     if (d.horizon) { time.push("I could leave this money invested for " + lower(d.horizon) + "."); }
@@ -550,6 +578,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       ["What I want to see exist", exist],
       ["What I have today", have],
       ["I’d rather", d.seat],
+      ["What I want beyond the money", beyond],
       ["How long this money can be away", time],
       ["What I’d want to ask a fund manager", asks],
       ["What feels clearer after tonight", d.clearer],
@@ -647,6 +676,10 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       if (d.seat) { var rt = band("I’d rather"); rt.appendChild(el("p", "pg-quote", d.seat)); grid.appendChild(rt); }
       pg.appendChild(grid);
     }
+
+    /* What I want beyond the money */
+    var beyond = d.beyond.slice(); if (d.beyondOwn) { beyond.push(d.beyondOwn); }
+    if (beyond.length) { any = true; var bm = band("What I want beyond the money"); bm.appendChild(list("pg-chips", beyond)); pg.appendChild(bm); }
 
     /* How long this money can be away (private) */
     if (d.horizon || d.peace) {
@@ -863,6 +896,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     var d = read();
     var learn = d.learn.slice(); if (d.learnOwn) { learn.push("Other: " + d.learnOwn); }
     var exist = d.exist.slice(); if (d.existOwn) { exist.push("Other: " + d.existOwn); }
+    var beyond = d.beyond.slice(); if (d.beyondOwn) { beyond.push("Other: " + d.beyondOwn); }
     var data = {
       access_key: WEB3FORMS_ACCESS_KEY,
       subject: "Workshop page: " + (d.answer || "no answer chosen") + (d.contact ? " (asked for cohort details)" : ""),
@@ -876,6 +910,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       next_small_step: d.steps.join(" | "),
       wants_cohort_details: d.contact ? "Yes" : "No",
       want_to_see_exist: exist.join(" | "),
+      want_beyond_money: beyond.join(" | "),
       learn_next: learn.join(" | "),
       learn_next_count: String(learn.length),
       first_name: d.name,
@@ -898,6 +933,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
     var d = read();
     var exist = d.exist.slice(); if (d.existOwn) { exist.push("Other: " + d.existOwn); }
     var asks = d.asks.slice(); if (d.firstOwn) { asks.push("Own: " + d.firstOwn); }
+    var beyond = d.beyond.slice(); if (d.beyondOwn) { beyond.push("Other: " + d.beyondOwn); }
     var learn = d.learn.slice(); if (d.learnOwn) { learn.push("Other: " + d.learnOwn); }
     var data = {
       access_key: WEB3FORMS_ACCESS_KEY,
@@ -906,7 +942,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;
       source: SOURCE, first_name: d.name, has_name: d.name ? "Yes" : "No",
       started_at: d.start, answer: d.answer, have_today: d.have.join(" | "), would_rather: d.seat,
       feels_clearer: d.clearer.join(" | "), next_small_step: d.steps.join(" | "),
-      want_to_see_exist: exist.join(" | "), would_ask: asks.join(" | "),
+      want_to_see_exist: exist.join(" | "), want_beyond_money: beyond.join(" | "), would_ask: asks.join(" | "),
       learn_next: learn.join(" | "), botcheck: false
     };
     state.autoSent = true; save();
